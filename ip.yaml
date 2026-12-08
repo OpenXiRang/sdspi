@@ -1,0 +1,57 @@
+name: sdspi
+version: 0.1.0
+spec: '0.3'
+kind: ip
+lang: bsv
+identity:
+  slug: sdspi-xirang-bsv
+  display_name: Autonomous SPI SD/SDHC Controller
+  summary: SPI-mode SD/SDHC card controller with autonomous CMD0/CMD8/ACMD41/CMD58 initialization and CRC-7/CRC-16 block R/W.
+  category: storage
+  subcategories:
+  - sdcard
+  - spi
+  ip_family: sdspi
+  integration_profile:
+  - apb4-slave
+  maturity: simulated
+contract:
+  version: 1
+  ctrl:
+    shape: flat
+    aw: 8
+    dw: 32
+  irq:
+  - name: irq
+    kind: level
+params:
+  blocks:
+    type: int
+    default: 8
+    range: [4, 16]
+features:
+  crc:
+    type: bool
+    default: true
+    desc: Compute and verify CRC-7 command and CRC-16-CCITT block checksums
+test:
+  unused:
+  - cmd_wr
+  - cmd_wr_val
+  extra:
+  - blocks: 4
+    crc: false
+  - blocks: 16
+    crc: true
+emit:
+- kind: bsv
+  package: Sdspi
+  module: mkSdspi
+  config_type: SdspiCfg
+  interface: SdspiIfc
+  ctrl: regs
+- kind: verilog-flat
+  bus: apb4
+deps:
+  hwcore: ^0.1
+  amba: ^0.1

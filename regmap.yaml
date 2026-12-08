@@ -1,0 +1,45 @@
+ip: sdspi
+contract: { aw: 8, dw: 32 }
+base: 0x1002B000
+size: 0x100
+regs:
+  - name: ctrl
+    offset: 0x00
+    desc: Control ([0] enable, [1] irq_en)
+    fields: [{ name: val, width: 32, sw: rw, hw: r, reset: 1 }]
+  - name: blk_addr
+    offset: 0x04
+    desc: SD block address
+    fields: [{ name: val, width: 32, sw: rw, hw: r, reset: 0 }]
+  - name: wdata
+    offset: 0x0C
+    desc: Write block payload word
+    fields: [{ name: val, width: 32, sw: rw, hw: r, reset: 0 }]
+  - name: cmd
+    offset: 0x10
+    desc: Command (1 auto_init, 2 cmd24_write, 3 cmd17_read)
+    fields: [{ name: val, width: 32, sw: w, hw: na, swmod: true, wrdata: true, reset: 0 }]
+  - name: rdata
+    offset: 0x14
+    desc: Read block payload word
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: crc_out
+    offset: 0x18
+    desc: Last CRC-7 ([6:0]) and CRC-16-CCITT ([23:8])
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: sts
+    offset: 0x1C
+    desc: Status ([2:0] init_st, [3] sdhc, [4] busy, [5] done)
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: arch_id
+    offset: 0xF4
+    desc: Architecture identifier
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: cap
+    offset: 0xF8
+    desc: Hardware capability mask
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: version
+    offset: 0xFC
+    desc: IP version identifier
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
