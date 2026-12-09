@@ -4,6 +4,7 @@ import Vector::*;
 import ConfigReg::*;
 import RegIf::*;
 import SdspiRegs::*;
+import SdSpiCrc::*;
 
 typedef struct {
   Bool crc;
@@ -13,24 +14,6 @@ interface SdspiIfc#(numeric type aw, numeric type dw, numeric type blocks);
   interface RegIf#(aw, dw) regs;
   (* always_ready *) method Bool irq;
 endinterface
-
-function Bit#(7) sdCrc7(Bit#(40) cmd);
-  Bit#(7) c = 0;
-  for (Integer i = 39; i >= 0; i = i - 1) begin
-    Bit#(1) fb = c[6] ^ cmd[i];
-    c = { c[5:0], 1'b0 } ^ (fb == 1'b1 ? 7'h09 : 7'h0);
-  end
-  return c;
-endfunction
-
-function Bit#(16) sdCrc16Word(Bit#(32) w);
-  Bit#(16) c = 0;
-  for (Integer i = 31; i >= 0; i = i - 1) begin
-    Bit#(1) fb = c[15] ^ w[i];
-    c = { c[14:0], 1'b0 } ^ (fb == 1'b1 ? 16'h1021 : 16'h0);
-  end
-  return c;
-endfunction
 
 module mkSdspi#(SdspiCfg cfg)(SdspiIfc#(aw, dw, blocks))
     provisos (Mul#(TDiv#(dw, 8), 8, dw), Add#(_a, 8, aw), Add#(_w0, 32, dw));

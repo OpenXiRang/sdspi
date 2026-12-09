@@ -1,0 +1,19 @@
+package SdSpiCrc(
+  sdCrc7,
+  sdCrc16Word
+) where
+
+import qualified Vector
+import Gf2
+
+sdCrc7 :: Bit 40 -> Bit 7
+sdCrc7 cmd =
+  let bytes :: Vector.Vector 5 (Bit 8)
+      bytes = Vector.reverse (unpack cmd)
+  in crcOf crc7Mmc bytes
+
+sdCrc16Word :: Bit 32 -> Bit 16
+sdCrc16Word w =
+  let bytes :: Vector.Vector 4 (Bit 8)
+      bytes = Vector.reverse (unpack w)
+  in crcOf crc16Xmodem bytes
